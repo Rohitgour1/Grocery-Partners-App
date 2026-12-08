@@ -6,9 +6,6 @@ workflows:
     integrations:
       app_store_connect: codemagic
     environment:
-      ios_signing:
-        distribution_type: app_store
-        bundle_identifier: com.otwgrocers.partner
       vars:
         BUNDLE_ID: "com.otwgrocers.partner"
         APP_STORE_APPLE_ID: 6835793134
@@ -16,6 +13,13 @@ workflows:
       xcode: latest
       cocoapods: default
     scripts:
+      - name: Initialize keychain and fetch/create signing files
+        script: |
+          keychain initialize
+          app-store-connect fetch-signing-files "$BUNDLE_ID" \
+            --type IOS_APP_STORE \
+            --create
+          keychain add-certificates
       - name: Set up code signing settings on Xcode project
         script: |
           xcode-project use-profiles
