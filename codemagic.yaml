@@ -16,9 +16,11 @@ workflows:
       - name: Initialize keychain and fetch/create signing files
         script: |
           keychain initialize
+          openssl genrsa -out /tmp/certificate_private_key.pem 2048
           app-store-connect fetch-signing-files "$BUNDLE_ID" \
             --type IOS_APP_STORE \
-            --create
+            --create \
+            --certificate-key=@file:/tmp/certificate_private_key.pem
           keychain add-certificates
       - name: Set up code signing settings on Xcode project
         script: |
