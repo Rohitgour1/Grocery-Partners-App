@@ -28,6 +28,7 @@ workflows:
       - name: Get Flutter packages
         script: |
           flutter pub get
+          sed -i '' 's/const Row(/Row(/g' "$HOME/.pub-cache/hosted/pub.dev/quill_html_editor-2.2.8/lib/src/widgets/edit_table_drop_down.dart"
       - name: Install CocoaPods dependencies
         script: |
           find . -name "Podfile" -execdir pod install \;
