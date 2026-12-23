@@ -10,7 +10,7 @@ class AppAssets {
   static const String doneIcon = 'ic_done';
   static const String errorIcon = 'ic_error';
   static const String warningIcon = 'ic_warning';
-  static const String logoIcon = 'logo/logo';
+  static const String logoIcon = 'assets/images/otw_partners_logo.png';
   static const String mailIcon = 'mail_icon';
   static const String passwordIcon = 'password_icon';
   static const String hidePasswordIcon = 'hide_password';
@@ -46,7 +46,7 @@ class AppAssets {
   static const String deleteUserAccountIcon = 'delete_user_account_icon';
   static const String salaryIcon = 'wallet_history_icon';
   static const String icon = '_icon';
-  static const String logo = 'logo/logo';
+  static const String logo = 'assets/images/otw_partners_logo.png';
   static const String noInternetIcon = 'no_internet_icon';
 
   // Uncomment the following lines if these icons are reused
